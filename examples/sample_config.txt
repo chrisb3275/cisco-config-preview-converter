@@ -1,0 +1,42 @@
+# Sample Cisco Configuration Preview File
+# This is an example of the input format expected by the converter scripts
+
+# CLI Commands for Access Point Controller Assignment
+do ap name sample-ap-01 controller primary "controller-01" 192.168.1.10
+do ap name sample-ap-01 no controller secondary secondary
+
+do ap name sample-ap-02 controller primary "controller-01" 192.168.1.10
+do ap name sample-ap-02 no controller secondary secondary
+
+do ap name sample-ap-03 controller primary "controller-02" 192.168.1.11
+do ap name sample-ap-03 no controller secondary secondary
+
+# XML Configuration Data
+<flex-cfg-data xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-wireless-flex-cfg">
+<flex-policy-entries>
+<flex-policy-entry>
+<policy-name><![CDATA[FP_Sample_Policy_001]]></policy-name>
+<if-name-vlan-ids>
+<if-name-vlan-id nc:operation="delete">
+<interface-name><![CDATA[GUEST]]></interface-name>
+<vlan-id>100</vlan-id>
+</if-name-vlan-id>
+</if-name-vlan-ids>
+</flex-policy-entry>
+</flex-policy-entries>
+</flex-cfg-data>
+
+<wlan-cfg-data xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-wireless-wlan-cfg">
+<policy-list-entries>
+<policy-list-entry nc:operation="delete">
+<tag-name><![CDATA[PT_Sample_WLAN_Policy]]></tag-name>
+</policy-list-entry>
+</policy-list-entries>
+</wlan-cfg-data>
+
+# More CLI Commands
+do ap name sample-ap-04 controller primary "controller-01" 192.168.1.10
+do ap name sample-ap-04 no controller secondary secondary
+
+do ap name sample-ap-05 controller primary "controller-02" 192.168.1.11
+do ap name sample-ap-05 no controller secondary secondary
